@@ -5,10 +5,11 @@ import java.net.URL;
 
 public class HttpStatusChecker {
 
-    String getStatusImage(int code) throws Exception {
+    public String getStatusImage(int code) throws Exception {
         String imageUrl = "https://http.cat/" + code + ".jpg";
         URL url = new URL(imageUrl);
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.setRequestMethod("HEAD");
 
         int status = connection.getResponseCode();
         connection.disconnect();
